@@ -80,7 +80,7 @@ jobs:
         timeout-minutes: 3
         run: ./scripts/run-ci-command.ps1 -LogName windows-startup -Program pwsh -CommandArgs @('-File', './scripts/smoke-gpui-windows-package.ps1', '-Archive', (Get-Item target/packages/*-windows-x64.zip).FullName, '-Executable', './target/release/ElegantClipboard.exe')
       - name: Upload validated Windows package
-        if: inputs.package-artifacts
+        if: inputs.package-artifacts || github.event_name == 'push'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: package-windows-x64
